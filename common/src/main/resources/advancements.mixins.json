@@ -8,7 +8,8 @@
     "client.ActionBarMixin",
     "client.AdvancementTabAccessor",
     "client.ClientAdvancementsAccessor",
-    "client.AdvancementsScreenMixin"
+    "client.AdvancementsScreenMixin",
+    "client.AdvancementsScreenHintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

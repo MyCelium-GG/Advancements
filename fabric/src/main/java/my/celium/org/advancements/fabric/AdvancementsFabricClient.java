@@ -19,6 +19,6 @@ public final class AdvancementsFabricClient implements ClientModInitializer {
         }
         ClientTickEvents.END_CLIENT_TICK.register(AdvancementsClient::tick);
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(AdvancementsMod.ID, "tracker"),
-                (gfx, tracker) -> TrackerHud.render(gfx));
+                TrackerHud::render);
     }
 }

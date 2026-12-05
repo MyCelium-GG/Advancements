@@ -5,10 +5,11 @@ import java.util.List;
 import my.celium.org.advancements.AdvancementsMod;
 import my.celium.org.advancements.AdvancementsMod.TrackerPosition;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import my.celium.org.advancements.compat.Pipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -29,6 +30,11 @@ public final class TrackerHud {
     private static final int CARD_LINES = 4;
 
     private TrackerHud() {
+    }
+
+    /** HUD callback shape before 26.4 (with the frame timer); see {@link #render(GuiGraphicsExtractor)}. */
+    public static void render(GuiGraphicsExtractor gfx, DeltaTracker tracker) {
+        render(gfx);
     }
 
     public static void render(GuiGraphicsExtractor gfx) {
@@ -303,7 +309,7 @@ public final class TrackerHud {
         Font font = mc.font;
         int x0 = right ? gfx.guiWidth() - 160 - 4 : 4;
         int y0 = 4;
-        gfx.blitSprite(RenderPipelines.GUI_TEXTURED, Theme.TOAST, x0, y0, 160, 32);
+        gfx.blitSprite(Pipelines.TEXTURED, Theme.TOAST, x0, y0, 160, 32);
         Component flash = Tracker.flash();
         ItemStack icon = flash != null && Tracker.flashIcon() != null ? Tracker.flashIcon() : Checklist.icon(holder);
         gfx.item(icon, x0 + 8, y0 + 8);

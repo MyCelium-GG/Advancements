@@ -6,7 +6,7 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import my.celium.org.advancements.compat.Pipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -68,7 +68,7 @@ final class Theme {
     }
 
     private static void blit(GuiGraphicsExtractor gfx, int x, int y, int u, int v, int w, int h) {
-        gfx.blit(RenderPipelines.GUI_TEXTURED, WINDOW, x, y, u, v, w, h, 256, 256);
+        gfx.blit(Pipelines.TEXTURED, WINDOW, x, y, u, v, w, h, 256, 256);
     }
 
     /** The tab background tiled over an area, like the inside of vanilla's window. */
@@ -76,7 +76,7 @@ final class Theme {
         gfx.enableScissor(x0, y0, x1, y1);
         for (int y = y0; y < y1; y += 16) {
             for (int x = x0; x < x1; x += 16) {
-                gfx.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, 16, 16, 16, 16);
+                gfx.blit(Pipelines.TEXTURED, texture, x, y, 0, 0, 16, 16, 16, 16);
             }
         }
         gfx.disableScissor();
@@ -103,7 +103,7 @@ final class Theme {
     static void frame(GuiGraphicsExtractor gfx, String type, boolean obtained, ItemStack icon, int x, int y) {
         Identifier sprite = Identifier.withDefaultNamespace("advancements/" + type + "_frame_"
                 + (obtained ? "obtained" : "unobtained"));
-        gfx.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 26, 26);
+        gfx.blitSprite(Pipelines.TEXTURED, sprite, x, y, 26, 26);
         gfx.item(icon, x + 5, y + 5);
     }
 
@@ -119,22 +119,22 @@ final class Theme {
 
     /** The ribbon vanilla shows behind a hovered advancement's title: gold when done, blue when not. */
     static void ribbon(GuiGraphicsExtractor gfx, boolean obtained, int x, int y, int w, int h) {
-        gfx.blitSprite(RenderPipelines.GUI_TEXTURED, obtained ? BOX_OBTAINED : BOX_UNOBTAINED, x, y, w, h);
+        gfx.blitSprite(Pipelines.TEXTURED, obtained ? BOX_OBTAINED : BOX_UNOBTAINED, x, y, w, h);
     }
 
     /** The dark box vanilla shows under a hovered advancement's description. */
     static void darkBox(GuiGraphicsExtractor gfx, int x, int y, int w, int h) {
-        gfx.blitSprite(RenderPipelines.GUI_TEXTURED, TITLE_BOX, x, y, w, h);
+        gfx.blitSprite(Pipelines.TEXTURED, TITLE_BOX, x, y, w, h);
     }
 
     // ------------------------------------------------------------------ progress
 
     /** The experience bar at its real size (182x5), filled to {@code fraction}. */
     static void xpBar(GuiGraphicsExtractor gfx, int x, int y, float fraction) {
-        gfx.blitSprite(RenderPipelines.GUI_TEXTURED, XP_BACKGROUND, x, y, 182, 5);
+        gfx.blitSprite(Pipelines.TEXTURED, XP_BACKGROUND, x, y, 182, 5);
         int filled = Math.round(182 * Math.max(0f, Math.min(1f, fraction)));
         if (filled > 0) {
-            gfx.blitSprite(RenderPipelines.GUI_TEXTURED, XP_PROGRESS, 182, 5, 0, 0, x, y, filled, 5);
+            gfx.blitSprite(Pipelines.TEXTURED, XP_PROGRESS, 182, 5, 0, 0, x, y, filled, 5);
         }
     }
 

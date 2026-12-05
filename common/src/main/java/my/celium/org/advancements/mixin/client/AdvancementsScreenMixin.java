@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -16,7 +15,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import my.celium.org.advancements.AdvancementsMod;
 import my.celium.org.advancements.client.AdvancementsScreenHooks;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.advancements.AdvancementTab;
 import net.minecraft.client.gui.screens.advancements.AdvancementWidget;
@@ -55,16 +53,6 @@ public abstract class AdvancementsScreenMixin extends Screen {
             isScrolling = false;
             AdvancementsScreenHooks.openDetails(hit, this);
             cir.setReturnValue(true);
-        }
-    }
-
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void advancements$hint(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a, CallbackInfo ci) {
-        if (!my.celium.org.advancements.ModGate.on()) {
-            return;
-        }
-        if (AdvancementsMod.isModEnabled() && AdvancementsMod.clickForDetails.get()) {
-            AdvancementsScreenHooks.drawHint(gfx, font, width, height);
         }
     }
 

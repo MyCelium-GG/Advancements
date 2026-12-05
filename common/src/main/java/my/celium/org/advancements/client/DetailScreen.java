@@ -14,6 +14,7 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import my.celium.org.advancements.compat.CompatScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -21,7 +22,7 @@ import net.minecraft.util.FormattedCharSequence;
  * A small window over vanilla's advancements screen: what the advancement is, what is still
  * needed (each biome, food, mob, ...), and a switch for showing it on screen while you play.
  */
-public final class DetailScreen extends Screen {
+public final class DetailScreen extends CompatScreen {
     private static final int ROW_H = 18;
     private static final int MAX_ROWS = 7;
     private static final int PAD = 6;
@@ -184,20 +185,20 @@ public final class DetailScreen extends Screen {
     // ------------------------------------------------------------------ drawing
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extractBg(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         if (parent != null) {
             // Vanilla's advancements screen stays visible behind the window, dimmed.
-            parent.extractBackground(gfx, -1, -1, a);
-            parent.extractRenderState(gfx, -1, -1, a);
+            CompatScreen.extractBackgroundOf(parent, gfx, -1, -1, a);
+            CompatScreen.extractScreen(parent, gfx, -1, -1, a);
             gfx.nextStratum();
             gfx.fill(0, 0, width, height, 0x99000000);
         } else {
-            super.extractBackground(gfx, mouseX, mouseY, a);
+            super.extractBg(gfx, mouseX, mouseY, a);
         }
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mx, int my, float a) {
+    protected void extract(GuiGraphicsExtractor gfx, int mx, int my, float a) {
         int x0 = winX();
         int y0 = winY();
         Theme.tiles(gfx, Theme.background(root()), inX(), y0 + Theme.TITLE, inX() + inW(), y0 + winH() - Theme.BORDER);
@@ -247,7 +248,7 @@ public final class DetailScreen extends Screen {
         if (hasList()) {
             drawList(gfx, mx, my);
         }
-        super.extractRenderState(gfx, mx, my, a);
+        extractWidgets(gfx, mx, my, a);
         drawTooltip(gfx, mx, my);
     }
 
