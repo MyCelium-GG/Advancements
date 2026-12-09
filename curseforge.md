@@ -28,4 +28,4 @@ Prefer it out of the way? Put it in a corner as an advancement toast with the ne
 ## Works everywhere
 Client only. Works in singleplayer and on any server, vanilla servers included. Advancements from other mods and data packs work too.
 
-Requires [Mycel](https://www.curseforge.com/minecraft/mc-mods/mycel). Fabric, Forge and NeoForge, Minecraft 26.1 to 26.3. [Wiki](https://wiki.mycelium-gg.org/advancements/) · [Discord](https://discord.gg/UvQNsKWMp3)
+Requires [Mycel](https://www.curseforge.com/minecraft/mc-mods/mycel). Minecraft 26.1 to 26.4 on Fabric and NeoForge, and 26.1 to 26.3 on Forge (26.4 follows once Forge supports it). [Wiki](https://wiki.mycelium-gg.org/advancements/) · [Discord](https://discord.gg/UvQNsKWMp3)
