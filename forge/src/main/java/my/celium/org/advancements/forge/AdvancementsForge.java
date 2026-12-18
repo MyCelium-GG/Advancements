@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
-import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -14,7 +13,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 /** Forge entrypoint. Everything else is client side, in {@link ForgeClient}. */
 @Mod(AdvancementsMod.ID)
 public final class AdvancementsForge {
-    public AdvancementsForge(@SuppressWarnings("unused") FMLJavaModLoadingContext context) {
+    public AdvancementsForge(FMLJavaModLoadingContext context) {
         if (!net.minecraftforge.fml.ModList.isLoaded("mycel")) {
             my.celium.org.advancements.MissingMycel.logOnce();
             if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
@@ -26,7 +25,7 @@ public final class AdvancementsForge {
         my.celium.org.advancements.ModGate.open();
         AdvancementsMod.init();
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+            context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory(
                             (Minecraft minecraft, Screen parent) -> ClientHooks.createConfigScreen(parent, AdvancementsMod.ID)));
             ForgeClient.register();
